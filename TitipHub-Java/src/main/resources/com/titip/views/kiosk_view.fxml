@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="main-window" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.titip.ui.controller.KioskController">
+    <content>
+        <VBox spacing="20.0" maxWidth="Infinity">
+            <padding>
+                <Insets bottom="24.0" left="24.0" right="24.0" top="20.0" />
+            </padding>
+            <children>
+                <!-- Title Header -->
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <Label styleClass="form-header" text="Traveler Self-Service Kiosk" />
+                    <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;" text="• Deposit bags in under 30s or retrieve items via instant contactless verification" />
+                </HBox>
+
+                <FlowPane fx:id="kioskCardsContainer" hgap="24.0" vgap="24.0" maxWidth="Infinity">
+                    <!-- Drop-Off Luggage Card -->
+                    <VBox fx:id="dropOffCard" minWidth="0.0" maxWidth="Infinity" spacing="16.0" styleClass="card-elevated">
+                        <children>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #38bdf8;" text="Step 1: Deposit Luggage" />
+                            </HBox>
+
+                            <GridPane hgap="12.0" vgap="14.0">
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="120.0" prefWidth="130.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                                </columnConstraints>
+
+                                <!-- Size Selector -->
+                                <Label styleClass="form-label" text="Required Locker:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                <ComboBox fx:id="dropOffSizeCombo" maxWidth="Infinity" promptText="Select Unit Size" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                                <!-- Category Selector -->
+                                <Label styleClass="form-label" text="Luggage Type:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                <ComboBox fx:id="dropOffCategoryCombo" maxWidth="Infinity" promptText="Select Item Category" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                                <!-- Weight Spinner -->
+                                <Label styleClass="form-label" text="Weight (kg):" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                <Spinner fx:id="dropOffWeightSpinner" editable="true" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                                <!-- Bag Count -->
+                                <Label styleClass="form-label" text="Bag Count:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                                <Spinner fx:id="dropOffBagCountSpinner" editable="true" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                                <!-- Phone Number -->
+                                <Label styleClass="form-label" text="Phone Number:" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                                <TextField fx:id="dropOffPhoneField" promptText="e.g. 08123456789" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+
+                                <!-- 6-Digit PIN -->
+                                <Label styleClass="form-label" text="Create 6-Digit PIN:" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+                                <PasswordField fx:id="dropOffPinField" promptText="6 digits for pickup security" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+                            </GridPane>
+
+                            <Button fx:id="btnAssignBay" maxWidth="Infinity" onAction="#handleAssignBay" styleClass="btn-primary" text="Assign Bay &amp; Unlock Door" />
+
+                            <!-- Confirmation Result Panel -->
+                            <VBox fx:id="dropOffConfirmationBox" managed="false" spacing="12.0" style="-fx-background-color: #0f172a; -fx-padding: 16px; -fx-background-radius: 8px; -fx-border-color: #059669; -fx-border-radius: 8px;" visible="false">
+                                <children>
+                                    <Label style="-fx-text-fill: #34d399; -fx-font-weight: bold; -fx-font-size: 14px;" text="Deposit Bay Assigned Successfully!" />
+                                    <HBox spacing="16.0">
+                                        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <Label fx:id="lblAssignedUnit" style="-fx-text-fill: #f8fafc; -fx-font-size: 13px;" text="Bay ID: -" />
+                                            <Label fx:id="lblAssignedTicket" style="-fx-text-fill: #38bdf8; -fx-font-weight: bold; -fx-font-size: 15px;" text="Ticket: -" />
+                                            <Label fx:id="lblSecuritySeal" style="-fx-text-fill: #fbbf24; -fx-font-size: 13px;" text="Seal Tag: -" />
+                                            <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;" text="Keep your 6-digit PIN and ticket safe for retrieval." />
+                                        </VBox>
+                                        <VBox alignment="CENTER" spacing="4.0">
+                                            <Canvas fx:id="qrCodeCanvas" height="96.0" width="96.0" />
+                                            <Label style="-fx-text-fill: #64748b; -fx-font-size: 10px;" text="Digital Pass Badge" />
+                                        </VBox>
+                                    </HBox>
+                                    <Button fx:id="btnSimulateDoorLatched" maxWidth="Infinity" onAction="#handleSimulateDoorLatched" styleClass="btn-success" text="Simulate Physical Door Closed &amp; Latched" />
+                                </children>
+                            </VBox>
+                        </children>
+                    </VBox>
+
+                    <!-- Pick-Up Luggage Card -->
+                    <VBox fx:id="pickupCard" minWidth="0.0" maxWidth="Infinity" spacing="16.0" styleClass="card-elevated">
+                        <children>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #34d399;" text="Step 2: Pick Up Luggage" />
+                            </HBox>
+
+                            <GridPane hgap="12.0" vgap="14.0">
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="120.0" prefWidth="130.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                                </columnConstraints>
+
+                                <!-- Ticket Code -->
+                                <Label styleClass="form-label" text="Ticket Code:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                <TextField fx:id="pickupTicketField" promptText="e.g. TTH-9A4K2P" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                                <!-- PIN Verification -->
+                                <Label styleClass="form-label" text="Enter 6-Digit PIN:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                <PasswordField fx:id="pickupPinField" promptText="Your 6-digit secret PIN" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                                <!-- Payment Method -->
+                                <Label styleClass="form-label" text="Settlement Method:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                <ComboBox fx:id="pickupPaymentMethodCombo" maxWidth="Infinity" promptText="Select Payment Mode" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                            </GridPane>
+
+                            <Button fx:id="btnQuoteFee" maxWidth="Infinity" onAction="#handleQuoteFee" styleClass="btn-secondary" text="Verify Pass &amp; Calculate Fee" />
+
+                            <!-- Fee Calculation Summary Box -->
+                            <VBox fx:id="pickupSummaryBox" managed="false" spacing="10.0" style="-fx-background-color: #0f172a; -fx-padding: 16px; -fx-background-radius: 8px; -fx-border-color: #3b82f6; -fx-border-radius: 8px;" visible="false">
+                                <children>
+                                    <Label style="-fx-text-fill: #38bdf8; -fx-font-weight: bold; -fx-font-size: 14px;" text="Zero-Touch Fee Calculation" />
+                                    <Label fx:id="lblPickupDuration" style="-fx-text-fill: #cbd5e1; -fx-font-size: 13px;" text="Duration: -" />
+                                    <Label fx:id="lblPickupAppliedRule" style="-fx-text-fill: #cbd5e1; -fx-font-size: 13px;" text="Applied Rule: -" wrapText="true" />
+                                    <Label fx:id="lblPickupTotalFee" style="-fx-text-fill: #34d399; -fx-font-weight: bold; -fx-font-size: 18px;" text="Total: IDR 0" />
+                                    <Button fx:id="btnPayAndUnlock" maxWidth="Infinity" onAction="#handlePayAndUnlock" styleClass="btn-success" text="Pay &amp; Unlock Bay" />
+                                </children>
+                            </VBox>
+
+                            <!-- Final Receipt Box -->
+                            <VBox fx:id="pickupReceiptBox" managed="false" spacing="10.0" style="-fx-background-color: #0f172a; -fx-padding: 16px; -fx-background-radius: 8px; -fx-border-color: #10b981; -fx-border-radius: 8px;" visible="false">
+                                <children>
+                                    <Label style="-fx-text-fill: #34d399; -fx-font-weight: bold; -fx-font-size: 15px;" text="Payment Settled &amp; Bay Unlocked!" />
+                                    <Label fx:id="lblReceiptRef" style="-fx-text-fill: #f8fafc; -fx-font-size: 13px;" text="Receipt Ref: -" />
+                                    <Label fx:id="lblReceiptTime" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;" text="Time: -" />
+                                    <Label fx:id="lblReceiptAmount" style="-fx-text-fill: #38bdf8; -fx-font-weight: bold; -fx-font-size: 14px;" text="Amount: IDR -" />
+                                    <Label style="-fx-text-fill: #e2e8f0; -fx-font-size: 12px;" text="Thank you for using TitipHub! Please retrieve all personal items." />
+                                </children>
+                            </VBox>
+                        </children>
+                    </VBox>
+                </FlowPane>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="main-window" stylesheets="@../styles/theme.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.titip.ui.controller.MainLayoutController">
+    <!-- Top Header Bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="top-bar">
+            <children>
+                <VBox spacing="2.0">
+                    <Label styleClass="brand-title" text="TitipHub 2.0" />
+                    <Label styleClass="brand-subtitle" text="Autonomous Luggage Vault" />
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <!-- Telemetry Pills -->
+                <HBox alignment="CENTER" spacing="10.0">
+                    <Label fx:id="lblTelemetryAvailable" styleClass="pill, pill-green" text="Available: 12" />
+                    <Label fx:id="lblTelemetrySecured" styleClass="pill, pill-blue" text="Secured: 0" />
+                    <Label fx:id="lblTelemetryAlerts" styleClass="pill, pill-amber" text="Alerts: 0" />
+                </HBox>
+
+                <!-- System Live Clock -->
+                <Label fx:id="lblClock" styleClass="clock-label" text="00:00:00" />
+
+                <Separator orientation="VERTICAL" />
+
+                <!-- Mode Navigation Switcher -->
+                <HBox alignment="CENTER" spacing="8.0">
+                    <ToggleButton fx:id="btnKioskMode" onAction="#handleSwitchToKiosk" selected="true" styleClass="btn-secondary" text="Traveler Kiosk">
+                        <toggleGroup>
+                            <ToggleGroup fx:id="modeToggleGroup" />
+                        </toggleGroup>
+                    </ToggleButton>
+                    <ToggleButton fx:id="btnStaffMode" onAction="#handleSwitchToStaff" styleClass="btn-secondary" text="Staff Console" toggleGroup="$modeToggleGroup" />
+                </HBox>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- Dynamic Center Content -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="main-window" />
+    </center>
+</BorderPane>

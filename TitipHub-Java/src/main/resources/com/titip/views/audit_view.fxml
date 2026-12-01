@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16.0" styleClass="main-window" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.titip.ui.controller.AuditLedgerController">
+    <padding>
+        <Insets bottom="20.0" left="24.0" right="24.0" top="18.0" />
+    </padding>
+    <children>
+        <!-- Header with Verification Badge -->
+        <HBox alignment="CENTER_LEFT" spacing="14.0">
+            <VBox spacing="2.0">
+                <Label styleClass="form-header" text="Cryptographic Audit Ledger (Append-Only)" />
+                <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;" text="SHA-256 chained transaction log ensuring mathematical non-repudiation" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblLedgerStatus" styleClass="pill, pill-green" text="STATUS: VERIFIED (SHA-256 Chain Intact)" />
+            <Button fx:id="btnVerifyChain" onAction="#handleVerifyIntegrity" styleClass="btn-secondary" text="Re-Verify Chain" />
+            <Button fx:id="btnBackToDashboard" onAction="#handleBackToDashboard" styleClass="btn-primary" text="Back to Console" />
+        </HBox>
+
+        <!-- Search & Filter Controls -->
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="card" style="-fx-padding: 12px 18px;">
+            <children>
+                <Label styleClass="form-label" text="Search Ledger:" />
+                <TextField fx:id="searchFilterField" prefWidth="260.0" promptText="Filter by Ticket, Bay, or Keyword..." />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnRefreshTable" onAction="#handleRefresh" styleClass="btn-secondary" text="Refresh Table" />
+            </children>
+        </HBox>
+
+        <!-- Audit Table -->
+        <TableView fx:id="auditTableView" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colSeqId" prefWidth="60.0" text="Seq #" />
+                <TableColumn fx:id="colTimestamp" prefWidth="180.0" text="Timestamp (ISO)" />
+                <TableColumn fx:id="colEventType" prefWidth="150.0" text="Event Type" />
+                <TableColumn fx:id="colUnitId" prefWidth="80.0" text="Bay ID" />
+                <TableColumn fx:id="colTicketCode" prefWidth="120.0" text="Ticket Code" />
+                <TableColumn fx:id="colDetails" prefWidth="240.0" text="Event Details" />
+                <TableColumn fx:id="colPrevHash" prefWidth="130.0" text="Prev SHA-256" />
+                <TableColumn fx:id="colEntryHash" prefWidth="130.0" text="Entry SHA-256" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+    </children>
+</VBox>

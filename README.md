@@ -1,67 +1,73 @@
-# TitipHub  (Android APK)
+# TitipHub
 
-**TitipHub** adalah aplikasi mobile berbasis Android (`.apk`) dengan arsitektur *hybrid* (`MainActivity` + `WebView`) yang dirancang khusus sebagai sistem operasional internal petugas layanan penitipan barang (*staff-exclusive* / *non-self-service*) tanpa penerbitan tiket fisik maupun kode tiket terpisah.
+**TitipHub** adalah sistem manajemen penitipan barang (*luggage storage*) berbasis loker yang dirancang untuk operasional internal pegawai tanpa sistem tiket terpisah (*non-self-service*). Proyek ini dikembangkan sebagai tugas akhir mata kuliah **Pemrograman Berorientasi Objek (PBO)** pada Program Studi Informatika, Fakultas Teknologi Informasi dan Sains Data, Universitas Sebelas Maret.
 
-Aplikasi ini dikembangkan untuk memenuhi Tugas Akhir Mata Kuliah **Pemrograman Berorientasi Objek (PBO)**, Program Studi Informatika, Fakultas Teknologi Informasi dan Sains Data, Universitas Sebelas Maret.
+Repositori ini memuat dua artifak pengembangan proyek, yaitu paket aplikasi seluler **Android (APK)** berbasis *WebView* untuk operasional lapangan pegawai dan kode sumber versi **Desktop (Java/JavaFX)** sebagai implementasi model berorientasi objek murni.
 
 ---
 
-## Anggota Kelompok 3
+## Anggota Tim (Kelompok 3)
 
-| No. | Nama Lengkap | NIM |
+| Nama | NIM | Program Studi |
 | :--- | :--- | :--- |
-| 1. | Ramzy Nabhan N F D | L0125136 |
-| 2. | Rafi Akmal | L0125124 |
-| 3. | Achmad Syabil | L0125140 |
+| Ramzy Nabhan N F D | L0125136 | Informatika — Universitas Sebelas Maret |
+| Rafi Akmal | L0125124 | Informatika — Universitas Sebelas Maret |
+| Achmad Syabil | L0125140 | Informatika — Universitas Sebelas Maret |
 
 **Dosen Pengampu:** Arif Rohmadi, S.Kom., M.Cs.
 
 ---
 
-## Ringkasan Program
+## Unduhan & Tautan Proyek
 
-TitipHub Pegawai menggantikan pencatatan buku log manual pada layanan penitipan barang dengan memusatkan seluruh kendali operasional—mulai dari pendataan barang masuk (*check-in*), pemantauan okupansi kompartemen, hingga verifikasi pengambilan barang (*check-out*)—secara langsung pada pegawai yang bertugas.
-
-### Fitur Utama (v1.1)
-* **Operasional Eksklusif Pegawai (*Staff-Only*):** Pengaturan dan pergantian nama petugas aktif menggunakan `localStorage` (`titip-staff`) yang otomatis tercatat sebagai penerima saat barang masuk dan penyerah saat barang keluar.
-* **Manajemen 12 Kompartemen dalam 5 Kategori:**
-  * **Kecil:** `S-01` s.d. `S-04` (4 unit)
-  * **Sedang:** `M-01` s.d. `M-04` (4 unit)
-  * **Besar:** `L-01` s.d. `L-02` (2 unit)
-  * **Pendingin:** `C-01` (1 unit)
-  * **Brankas:** `V-01` (1 unit)
-* **Alur Penitipan (*Check-In*) & Pencegah Alokasi Ganda:** Validasi kecocokan PIN 6 digit sebanyak dua kali dan transaksi atomik `IndexedDB` (`readwrite`) untuk mencegah satu loker terisi dua titipan aktif secara bersamaan.
-* **Verifikasi Pengambilan (*Check-Out*) & Keamanan PIN PBKDF2-SHA256:** PIN pelanggan diturunkan menjadi kunci kriptografis menggunakan algoritma **PBKDF2-SHA256** (210.000 iterasi dengan *salt* acak 16 *byte*). Setelah barang dikonfirmasi diambil, kredensial PIN otomatis dihapus dari entitas transaksi.
-* **Persistensi Luring (*Offline-First*) & Sinkronisasi Reaktif:** Seluruh status loker dan riwayat transaksi tersimpan secara lokal di perangkat melalui `IndexedDB` dan otomatis disinkronkan ulang saat aplikasi kembali aktif (`visibilitychange`).
+* **Repositori Kode Sumber:** [github.com/Kannazuki-rafi/TitipHub](https://github.com/Kannazuki-rafi/TitipHub)
+* **Paket Instalasi Android (APK):** [Unduh app-debug.apk (MediaFire)](https://www.mediafire.com/file/6853vhjhqtxpzn7/app-debug.apk/file)
 
 ---
 
-## Struktur Proyek
+## Fitur Utama Aplikasi
+
+1. **Identitas Pegawai Bertugas (*Staff-Exclusive Access*):** Pegawai memilih atau mengisi nama petugas aktif sebelum memulai transaksi. Identitas disimpan secara persisten di perangkat sehingga setiap proses penerimaan (*check-in*) dan penyerahan barang (*check-out*) mencatat nama petugas yang bertanggung jawab.
+2. **Alokasi 12 Kompartemen dalam 5 Kategori:**
+   * **Kecil (`S-01` – `S-04`):** 4 unit kompartemen standar.
+   * **Sedang (`M-01` – `M-04`):** 4 unit kompartemen menengah.
+   * **Besar (`L-01` – `L-02`):** 2 unit kompartemen berkapasitas besar.
+   * **Pendingin (`C-01`):** 1 unit kompartemen penyimpanan khusus.
+   * **Brankas (`V-01`):** 1 unit kompartemen keamanan tinggi.
+3. **Pemantauan Peta Loker Waktu Nyata:** Menampilkan status ketersediaan setiap kompartemen secara visual (*Kosong* atau *Terisi*) beserta ringkasan kapasitas total yang otomatis diperbarui melalui peristiwa `visibilitychange` dan setiap perubahan transaksi.
+4. **Perlindungan Keamanan PIN PBKDF2-SHA256:** PIN 6 digit pelanggan divalidasi dua kali saat *check-in*, diproses menggunakan fungsi derivasi kunci **PBKDF2-SHA256** (210.000 iterasi dengan *salt* acak 16-byte), dan dihapus otomatis dari catatan transaksi setelah barang dikonfirmasi diambil.
+5. **Persistensi Luring (*Offline-First*) & Riwayat Transaksi:** Seluruh catatan transaksi aktif maupun riwayat selesai tersimpan secara lokal menggunakan **IndexedDB**, sedangkan sesi petugas aktif tersimpan pada **Local Storage** sehingga tetap berfungsi penuh tanpa koneksi internet.
+
+---
+
+## Struktur Direktori Repositori
 
 ```text
 TitipHub/
-├── app/
-│   └── src/
-│       └── main/
-│           ├── AndroidManifest.xml       # Konfigurasi paket & aktivitas utama Android
-│           ├── java/com/titip/pegawai/
-│           │   └── MainActivity.kt       # Kontainer native WebView & pengendali aset internal
-│           └── assets/
-│               ├── index.html            # Kerangka antarmuka & dialog modal transaksi
-│               ├── style.css             # Tata letak responsif & tema visual kartu loker
-│               └── app.js                # Logika transaksi, state loker, IndexedDB & PBKDF2
-└── README.md
+├── assets/                   # Aset antarmuka dan logika utama aplikasi Android (WebView)
+│   ├── index.html            # Struktur halaman utama, peta loker, riwayat, dan dialog formulir
+│   ├── app.js                # Logika transaksi, state loker, kriptografi PIN, dan IndexedDB
+│   └── style.css             # Tata letak responsif, tema visual, dan pengaturan aksesibilitas
+├── META-INF/                 # Metadata dan sertifikat penandatanganan paket APK
+├── TitipHub (java)/          # Kode sumber proyek versi Desktop (Java/JavaFX) berbasis OOP murni
+├── AndroidManifest.xml       # Konfigurasi paket com.titip.pegawai dan deklarasi MainActivity
+├── classes.dex               # Bytecode Dalvik komponen native Android (MainActivity & WebViewClient)
+├── classes2.dex              # Bytecode Dalvik pustaka pendukung runtime Android
+├── resources.arsc            # Tabel sumber daya terkompilasi paket Android
+└── README.md                 # Dokumentasi utama repositori
 ```
 
 ---
 
-## Cara Menjalankan Secara Lokal (Pratinjau Web)
+## Arsitektur Teknis
 
-Untuk menguji antarmuka web secara lokal di peramban sebelum dikompilasi menjadi `.apk`:
+* **Versi Android (APK):** Menggunakan arsitektur *hybrid* pada paket `com.titip.pegawai`. Kelas *native* `MainActivity` memuat aset lokal melalui alamat internal terisolasi (`https://titip.invalid/index.html`) menggunakan `WebViewClient`, sementara pengelolaan status loker (*State Machine*), antarmuka reaktif, derivasi kunci PBKDF2-SHA256, dan penyimpanan `IndexedDB` dijalankan secara luring oleh `assets/app.js`.
+* **Versi Desktop (`TitipHub (java)`):** Berisi implementasi struktur kelas domain, pewarisan (*inheritance*), dan polimorfisme menggunakan bahasa pemrograman Java dan JavaFX sebagai bagian dari perancangan awal mata kuliah PBO.
 
-1. Buka terminal di dalam direktori yang memuat berkas `index.html`, `style.css`, dan `app.js` (misalnya `app/src/main/assets/`).
-2. Jalankan server HTTP lokal menggunakan Python:
-   ```bash
-   python -m http.server 8000
-   ```
-3. Buka `http://localhost:8000` pada peramban (*browser*).
+---
+
+## Panduan Instalasi (Android)
+
+1. Unduh berkas `app-debug.apk` melalui tautan MediaFire di atas atau bangun ulang dari proyek Android Studio.
+2. Buka berkas APK pada perangkat Android dan izinkan opsi **Instal dari sumber tidak dikenal** (*Install unknown apps*) apabila diminta oleh sistem.
+3. Jalankan aplikasi **TitipHub**, pilih atau masukkan nama pegawai pada menu **Pilih pegawai**, lalu aplikasi siap digunakan secara luring (*offline*).

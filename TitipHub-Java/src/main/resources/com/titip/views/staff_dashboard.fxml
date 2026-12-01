@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="main-window" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.titip.ui.controller.StaffDashboardController">
+    <content>
+        <VBox spacing="16.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="16.0" />
+            </padding>
+            <children>
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <Label styleClass="form-header" text="Staff Operations Console" />
+                    <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;" text="• Sensor telemetry, anomaly resolution &amp; bay management" />
+                </HBox>
+
+                <HBox spacing="16.0">
+                    <!-- Left: 12 Locker Tiles Grid -->
+                    <VBox HBox.hgrow="ALWAYS" spacing="12.0" styleClass="card">
+                        <children>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #38bdf8;" text="Locker Matrix (12 Automated Bays)" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label fx:id="lblSelectedUnitBanner" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;" text="Click a tile to inspect or resolve alerts" />
+                            </HBox>
+
+                            <!-- Grid of Locker Cards -->
+                            <GridPane fx:id="lockersGridPane" hgap="12.0" vgap="12.0">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="25.0" />
+                                    <ColumnConstraints percentWidth="25.0" />
+                                    <ColumnConstraints percentWidth="25.0" />
+                                    <ColumnConstraints percentWidth="25.0" />
+                                </columnConstraints>
+                            </GridPane>
+                        </children>
+                    </VBox>
+
+                    <!-- Right Panel: Live Exception Feed & Actions -->
+                    <VBox minWidth="320.0" prefWidth="340.0" spacing="12.0" styleClass="card">
+                        <children>
+                            <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #f59e0b;" text="Live Exception &amp; Alert Feed" />
+                            <ListView fx:id="alertListView" prefHeight="220.0" />
+
+                            <Separator />
+
+                            <!-- Selected Unit Control Panel -->
+                            <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;" text="Bay Diagnostic Actions" />
+                            <Label fx:id="lblActiveUnitDetails" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12px;" text="Selected Bay: None" wrapText="true" />
+
+                            <VBox spacing="8.0">
+                                <Button fx:id="btnCloseDoor" maxWidth="Infinity" onAction="#handleCloseDoor" styleClass="btn-primary" text="Close Door / Latch Bay" />
+                                <Button fx:id="btnResolveLockout" maxWidth="Infinity" onAction="#handleResolveLockout" styleClass="btn-warning" text="Resolve Lockout / Clear Alert" />
+                                <Button fx:id="btnToggleMaintenance" maxWidth="Infinity" onAction="#handleToggleMaintenance" styleClass="btn-secondary" text="Toggle Maintenance Mode" />
+                                <Button fx:id="btnSimulateDoorAjar" maxWidth="Infinity" onAction="#handleSimulateDoorAjar" styleClass="btn-danger" text="Simulate Door Left Open (Demo)" />
+                            </VBox>
+                        </children>
+                    </VBox>
+                </HBox>
+
+                <!-- Bottom Bar: Audit & Reporting -->
+                <HBox alignment="CENTER_RIGHT" spacing="14.0" styleClass="card" style="-fx-padding: 12px 18px;">
+                    <children>
+                        <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;" text="Immutable Ledger &amp; Auditing:" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnExportCsv" onAction="#handleExportCsv" styleClass="btn-secondary" text="Export Shift Report (CSV)" />
+                        <Button fx:id="btnOpenLedger" onAction="#handleOpenLedger" styleClass="btn-primary" text="Open Immutable Audit Ledger" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>
