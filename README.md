@@ -1,8 +1,8 @@
-# TitipHub Pegawai (Android APK)
+# TitipHub  (Android APK)
 
-**TitipHub Pegawai** adalah aplikasi mobile berbasis Android (`.apk`) dengan arsitektur *hybrid* (`MainActivity` + `WebView`) yang dirancang khusus sebagai sistem operasional internal petugas layanan penitipan barang (*staff-exclusive* / *non-self-service*) tanpa penerbitan tiket fisik maupun kode tiket terpisah.
+**TitipHub** adalah aplikasi mobile berbasis Android (`.apk`) dengan arsitektur *hybrid* (`MainActivity` + `WebView`) yang dirancang khusus sebagai sistem operasional internal petugas layanan penitipan barang (*staff-exclusive* / *non-self-service*) tanpa penerbitan tiket fisik maupun kode tiket terpisah.
 
-Aplikasi ini dikembangkan untuk memenuhi Tugas Akhir Mata Kuliah **Pemrograman Berorientasi Objek (PBO)**, Program Studi Informatika, Fakultas Teknologi Informasi dan Sains Data, Universitas Sebelas Maret (UNS).
+Aplikasi ini dikembangkan untuk memenuhi Tugas Akhir Mata Kuliah **Pemrograman Berorientasi Objek (PBO)**, Program Studi Informatika, Fakultas Teknologi Informasi dan Sains Data, Universitas Sebelas Maret.
 
 ---
 
